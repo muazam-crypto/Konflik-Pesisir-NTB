@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Konflik Pesisir di NTB 2021–2026</title>
+<meta name="claude:search" content="Infografis interaktif 17 kasus konflik ruang laut dan pesisir di Nusa Tenggara Barat (2021–2026) dengan peta provinsi: budidaya mutiara, tambak udang, KJA lobster, sengketa akses pantai, reklamasi, dan tambang pasir besi di Lombok dan Sumbawa. Filter kategori, klik titik peta untuk melihat sumber referensi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f4ee;--surf:#fff;--tx:#1d2b2f;--mut:#5d6b6f;--bd:#dcd8cb;--sea:#e3eef0;--land:#e9e2cc;--ln:#b9b093;
+--a:#2f7f8f;--b:#c98a14;--c:#b3402a;--d:#6b4f9e;--e:#4d7a3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121b1e;--surf:#1b272b;--tx:#e8eeee;--mut:#97a5a8;--bd:#2c3b40;--sea:#16262b;--land:#2b3a36;--ln:#4a5d57;--a:#5ab5c6;--b:#e3a937;--c:#e0705a;--d:#a58ad6;--e:#8cc271}}
+:root[data-theme="dark"]{--bg:#121b1e;--surf:#1b272b;--tx:#e8eeee;--mut:#97a5a8;--bd:#2c3b40;--sea:#16262b;--land:#2b3a36;--ln:#4a5d57;--a:#5ab5c6;--b:#e3a937;--c:#e0705a;--d:#a58ad6;--e:#8cc271}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 6px;line-height:1.15}
+.sub,.stat,.filters button,.card,.credit,.note{font-family:system-ui,sans-serif}
+.sub{color:var(--mut);margin:0 0 18px;font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--surf);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:1.6rem;font-family:Georgia,serif}
+.stat span{font-size:.78rem;color:var(--mut)}
+.mapbox{background:var(--sea);border:1px solid var(--bd);border-radius:12px;padding:8px;margin-bottom:6px}
+.mapbox svg{display:block;width:100%;height:auto}
+.land{fill:var(--land);stroke:var(--ln);stroke-width:1.2}
+.isl{font:italic 11px Georgia,serif;fill:var(--mut)}
+.pin{cursor:pointer;stroke:var(--surf);stroke-width:1.5}
+.pin.sel{stroke:var(--tx);stroke-width:3}
+.pt{font:bold 8px system-ui,sans-serif;fill:#fff;pointer-events:none;text-anchor:middle}
+.note{font-size:.76rem;color:var(--mut);margin:0 0 16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters button{font-size:.8rem;padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--surf);color:var(--tx);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+.card{background:var(--surf);border:1px solid var(--bd);border-left:6px solid var(--k);border-radius:10px;padding:12px 16px;margin-bottom:10px;cursor:pointer}
+.card.sel{outline:2px solid var(--tx)}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.num{font-family:Georgia,serif;font-weight:bold;color:var(--k)}
+.yr{font-size:.85rem;color:var(--mut)}
+.tag{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:999px;background:var(--k);color:#fff;margin:2px 4px 4px 0}
+.tag.o{background:none;border:1px solid var(--mut);color:var(--mut)}
+.card h3{margin:2px 0 2px;font-size:1.02rem;font-family:Georgia,serif}
+.kab{font-size:.82rem;color:var(--mut);margin:0}
+.who{font-size:.9rem;margin:4px 0}
+.src{font-size:.82rem;border-top:1px solid var(--bd);padding-top:6px;margin-top:6px}
+.credit{margin-top:20px;font-size:.8rem;color:var(--mut);border-top:1px solid var(--bd);padding-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Konflik Pesisir di NTB, 2021–2026</h1>
+<p class="sub">Tujuh belas kasus konflik ruang laut dan pesisir di Lombok dan Sumbawa. Klik titik di peta atau kartu untuk menautkan lokasi dan sumbernya.</p>
+<div class="stats" id="stats"></div>
+<div class="mapbox"><svg id="map" viewBox="0 0 560 195" role="img" aria-label="Peta Provinsi Nusa Tenggara Barat dengan titik lokasi konflik"></svg></div>
+<p class="note">Garis pulau disederhanakan dan posisi titik berupa perkiraan, bukan koordinat survei.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter kategori"></div>
+<div id="list"></div>
+<p class="note">Catatan: No. 17 adalah satu rangkaian proses verifikasi izin pada tiga lokasi, bukan tiga konflik langsung. No. 11 dan 16 merupakan sengketa tata kelola/penguasaan pesisir, bukan konflik langsung nelayan dengan perusahaan yang telah terbukti.</p>
+<p class="credit">Data diolah dari Dinas Kelautan dan Perikanan NTB, KKP, Mongabay Indonesia, ANTARA, Harian Lombok, Lombok Post, Post Kota NTB, Inside Lombok, Suara Lombok News, detikBali, RRI, GaraNews, Pos Bali, dan media lokal lain (2021–2026).</p>
+</main>
+<script>
+const CATS={
+ a:{n:'Budidaya mutiara',c:'var(--a)'},
+ b:{n:'Tambak udang & KJA',c:'var(--b)'},
+ c:{n:'Akses & sempadan pantai',c:'var(--c)'},
+ d:{n:'Tata ruang & perizinan',c:'var(--d)'},
+ e:{n:'Tambang pasir besi',c:'var(--e)'}};
+// no,kat,kabupaten,lokasi,pihak,persoalan,tahun,sumber,lon,lat,catatan
+const D=[
+[1,'c','Lombok Tengah','Pantai Areguling, Pujut','Investor/pemilik lahan','Sengketa lahan dan akses kampung nelayan di sempadan pantai','2021–2022','Suara Lombok News: Mediasi sengketa Pantai Areguling (6 Jan 2022); Sengketa sempadan Pantai Areguling (18 Apr 2022)',116.38,-8.89,''],
+[2,'b','Lombok Timur','Labuhan Lombok, Pringgabaya','PT Panen Berkat Sejahtera','Penolakan pembangunan tambak udang','2022','Seputar Lombok: Penolakan tambak udang Labuhan Lombok (2022); pemberitaan investigasi WALHI terkait tambak udang',116.68,-8.53,''],
+[3,'b','Lombok Utara','Embar-embar, Bayan','Investor tambak udang, belum teridentifikasi','Penolakan pembangunan tambak udang sekitar 14 hektare','2022','Pos Bali: Warga Embar-embar Tolak Pembangunan Tambak Udang (20 Des 2022)',116.4,-8.28,''],
+[4,'a','Lombok Barat','Batu Putih, Sekotong','PT Megah Samudera International','Keberatan nelayan dan pelaku wisata terhadap budidaya mutiara','2023','Dislutkan NTB: Mediasi PT Megah Samudera International (11 Jul 2023)',116.0,-8.74,''],
+[5,'c','Lombok Timur','Pantai Kaliantan, Jerowaru','PT Temada Pumas Abadi','Sengketa akses pantai dan tempat penjemuran rumput laut','2023','Inside Lombok: Konflik Hotel di Pantai Kaliantan (31 Jan 2023); Dislutkan NTB: Audiensi pembudidaya Desa Serewe (5 Jun 2023)',116.62,-8.78,''],
+[6,'a','Lombok Timur','Telone, Sekaroh','PT Autore Pearl Culture','Penolakan nelayan terhadap budidaya mutiara','2025','GaraNews: Penolakan PT Autore Pearl Culture (11 Jan 2025); Post Kota NTB: Nelayan Sekaroh Tolak PT Autore',116.57,-8.88,''],
+[7,'a','Lombok Barat','Pesisir Emas, Sekotong','PT Alif','Keberatan nelayan terhadap rencana budidaya mutiara sekitar 60 hektare','2025','Inside Lombok: Keberatan nelayan terhadap budidaya mutiara PT Alif (9 Mei 2025)',115.88,-8.78,''],
+[8,'c','Lombok Barat','Meninting, Batulayar','PT Bumi Mandalika Sejahtera (Lagoonbay)','Sengketa akses pantai dan tempat tambat perahu nelayan','2024–2025','Lombok Post: Lagoonbay Polisikan Nelayan Montong Buwuh (6 Sep 2024); detikBali: Mediasi sengketa Pantai Meninting (20 Jun 2025)',116.07,-8.55,''],
+[9,'b','Lombok Timur','Teluk Jor, Jerowaru','Pengusaha luar Kecamatan Jerowaru','Tumpang tindih lokasi KJA lobster dengan pembudidaya lokal','2025','Mongabay Indonesia: Praktik Awik-Awik di Teluk Jor (27 Jun 2025)',116.5,-8.82,''],
+[10,'a','Lombok Barat','Gili Gede, Sekotong','PT Sino Indo Mutiara','Penolakan nelayan dan pelaku wisata terhadap budidaya mutiara','2026','Harian Lombok: Penolakan PT Sino Indo Mutiara (7 Jan 2026)',116.03,-8.79,''],
+[11,'d','Lombok Barat','Gili Gede, Sekotong','PT Thamarind Dive Resort','Dugaan reklamasi dan sengketa legalitas pemanfaatan ruang laut','2025','ANTARA: Laporan dugaan reklamasi Gili Gede (28 Jul 2025); ANTARA: Klarifikasi Pemprov NTB terkait izin reklamasi',116.07,-8.76,'Sengketa tata kelola'],
+[12,'c','Sumbawa Barat','Pantai Lawar, Sekongkang','PT Maluk Griya Amphibian (Hotel Kirana)','Sengketa akses nelayan terhadap pantai di depan hotel','2026','KKP: Mediasi sengketa Pantai Lawar (8 Mei 2026)',116.8,-8.87,''],
+[13,'a','Sumbawa','Batu Guring, Alas Barat','Perusahaan/pembudidaya mutiara, identitas belum terverifikasi','Keluhan nelayan atas instalasi longline dan akses perahu','2026','RRI: DKP Sumbawa Cek Perizinan Budidaya Mutiara Batu Guring (18 Agu 2026)',117.0,-8.62,''],
+[14,'a','Lombok Utara','Teluk Malimbu, Pemenang','PT Bablla Pearls Indonesia','Penolakan rencana budidaya mutiara oleh nelayan','2025–2026','Media Jurnal Indonesia: Penolakan budidaya mutiara Teluk Malimbu (24 Agu 2026)',116.1,-8.4,''],
+[15,'e','Lombok Timur','Pantai Dedalpak, Pringgabaya','PT Anugerah Mitra Graha (AMG)','Penolakan pertambangan pasir besi dan kerusakan pesisir','2022–2023','Mongabay Indonesia: Kerusakan pesisir akibat tambang pasir besi Dedalpak',116.64,-8.46,''],
+[16,'c','Lombok Barat','Tanjung Bias, Batulayar','Pihak pengklaim lahan dan BUMDes Senteluk','Sengketa penguasaan sempadan pantai','2021–2022','Inside Lombok: Sengketa sempadan Pantai Tanjung Bias (26 Des 2021)',116.03,-8.49,'Sengketa tata kelola'],
+[17,'d','Lombok Barat, Lombok Utara, Lombok Timur','Tanjung Ringgit, Teluk Nare, Labuhan Poh','PT Autore Pearl Culture','Verifikasi izin budidaya mutiara dan potensi konflik sosial','2023','Dislutkan NTB: Verifikasi PKKPRL PT Autore Pearl Culture (22 Mar 2023)',116.52,-8.92,'Proses verifikasi (3 lokasi)']];
+const X=lon=>(lon-115.6)*150+10, Y=lat=>(-lat-7.9)*150+10;
+const poly=a=>a.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+const LOM=[[116.05,-8.35],[116.4,-8.28],[116.7,-8.4],[116.75,-8.5],[116.65,-8.65],[116.58,-8.92],[116.4,-8.86],[116.1,-8.92],[115.9,-8.86],[115.75,-8.8],[115.8,-8.68],[115.95,-8.5],[116.0,-8.4]];
+const SUM=[[116.85,-8.5],[117.1,-8.45],[117.4,-8.55],[117.7,-8.4],[117.95,-8.25],[118.2,-8.15],[118.4,-8.4],[118.7,-8.45],[119.1,-8.6],[118.8,-8.78],[118.3,-8.85],[117.8,-8.92],[117.4,-9.02],[117.0,-8.92],[116.78,-8.9],[116.76,-8.7]];
+let cur='all',sel=null;
+const $=id=>document.getElementById(id);
+function map(){
+ $('map').innerHTML=`<polygon class="land" points="${poly(LOM)}"/><polygon class="land" points="${poly(SUM)}"/><text class="isl" x="${X(116.2)}" y="${Y(-8.12)}">Lombok</text><text class="isl" x="${X(117.9)}" y="${Y(-9.1)}">Sumbawa</text>`+
+ D.filter(d=>cur==='all'||d[1]===cur).map(d=>`<g data-n="${d[0]}"><circle class="pin ${sel===d[0]?'sel':''}" cx="${X(d[8])}" cy="${Y(d[9])}" r="7" fill="${CATS[d[1]].c}"><title>${d[0]}. ${d[3]}</title></circle><text class="pt" x="${X(d[8])}" y="${Y(d[9])+3}">${d[0]}</text></g>`).join('');
+ $('map').querySelectorAll('g').forEach(g=>g.onclick=()=>pick(+g.dataset.n,true));
+}
+function pick(n,scroll){sel=sel===n?null:n;render();if(sel&&scroll){const e=document.getElementById('c'+n);e&&e.scrollIntoView({behavior:'smooth',block:'center'})}}
+function render(){
+ $('stats').innerHTML=`<div class="stat" style="border-top:4px solid var(--tx)"><b>${D.length}</b><span>Total kasus</span></div>`+Object.keys(CATS).map(k=>`<div class="stat" style="border-top:4px solid ${CATS[k].c}"><b>${D.filter(d=>d[1]===k).length}</b><span>${CATS[k].n}</span></div>`).join('');
+ $('filters').innerHTML=[['all','Semua ('+D.length+')'],...Object.keys(CATS).map(k=>[k,CATS[k].n])].map(([k,t])=>`<button data-k="${k}" aria-pressed="${cur===k}">${t}</button>`).join('');
+ $('list').innerHTML=D.filter(d=>cur==='all'||d[1]===cur).map(d=>`<div class="card ${sel===d[0]?'sel':''}" id="c${d[0]}" data-n="${d[0]}" style="--k:${CATS[d[1]].c}"><div class="top"><span class="num">#${d[0]}</span><span class="yr">${d[6]}</span></div><span class="tag">${CATS[d[1]].n}</span>${d[10]?`<span class="tag o">${d[10]}</span>`:''}<h3>${d[3]}</h3><p class="kab">${d[2]}</p><p class="who"><b>${d[4]}</b>: ${d[5]}</p><div class="src"><b>Sumber:</b> ${d[7]}</div></div>`).join('');
+ $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;render()});
+ $('list').querySelectorAll('.card').forEach(c=>c.onclick=()=>pick(+c.dataset.n,false));
+ map();
+}
+render();
+</script>
+</body>
+</html>
